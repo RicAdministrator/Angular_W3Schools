@@ -1,0 +1,32 @@
+<!-- 
+In your project folder, run "python -m http.server"
+Then open http://localhost:8000/K_AngularJS_Services/B_http.htm in your browser.
+-->
+
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl"> 
+
+<p>Today's welcome message is:</p>
+
+<h1>{{myWelcome}}</h1>
+
+</div>
+
+<p>The $http service requests a page on the server, and the response is set as the value of the "myWelcome" variable.</p>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope, $http) {
+  $http.get("B_welcome.htm").then(function (response) {
+  //$http.get("https://en.wikipedia.org/wiki/Hanabi").then(function (response) {
+      $scope.myWelcome = response.data;
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- 
+In your project folder, run "python -m http.server"
+Then open http://localhost:8000/X_AngularJS_Routing/A_routing.htm in your browser.
+-->
+
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+
+<body ng-app="myApp">
+
+<p><a href="#/!">Main</a></p>
+
+<a href="#!red">Red</a>
+<a href="#!green">Green</a>
+<a href="#!blue">Blue</a>
+
+<div ng-view></div>
+
+<script>
+var app = angular.module("myApp", ["ngRoute"]);
+app.config(function($routeProvider) {
+    $routeProvider
+    .when("/", {
+        templateUrl : "A_main.htm"
+    })
+    .when("/red", {
+        templateUrl : "A_red.htm"
+    })
+    .when("/green", {
+        templateUrl : "A_green.htm"
+    })
+    .when("/blue", {
+        templateUrl : "A_blue.htm"
+    });
+});
+</script>
+
+<p>Click on the links to navigate to "red.htm", "green.htm", "blue.htm", or back to "main.htm"</p>
+</body>
+</html>
